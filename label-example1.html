@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"> 
+<head> 
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title> Accessibility exercise </title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <h1> Accessibility exercises </h1>
+  </header>
+  <main>
+    <h2> ARIA exercise 1 (after) </h2>
+    
+    <form>
+        <fieldset>
+            <legend> Contact us </legend>
+            
+            <div class="form-control">
+                <label for="name">
+                    <i class="fa-solid fa-user" aria-hidden="true"></i>
+                    <span class="sr-only">Full Name</span>
+                </label>
+                <input type="text" id="name" />
+            </div>
+
+            <div class="form-control">
+                <label for="email">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                    <span class="sr-only">Email Address</span>
+                </label>
+                <input type="email" id="email" />
+            </div>
+
+            <div class="form-control">
+                <label for="message">
+                    <i class="fa-solid fa-comment" aria-hidden="true"></i>
+                    <span class="sr-only">Write your message here</span>
+                </label>
+                <textarea id="message" cols="30" rows="10"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" aria-label="Send message">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+            </button>
+        </fieldset>
+    </form>
+
+    <div class="contact-info">
+        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+        <span class="sr-only">Phone:</span> +52 (333) 45 34 567
+    </div>
+</main>
+
+<style>
+/* Clase para ocultar texto visualmente pero mantenerlo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f7f8;
+  color: #333;
+  margin: 0;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 { color: #2a9d8f; margin-bottom: 20px; }
+
+form {
+  background-color: #fff;
+  padding: 25px 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  max-width: 450px;
+  width: 100%;
+}
+
+fieldset {
+  border: 2px solid #2a9d8f;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+legend {
+  font-weight: bold;
+  color: #264653;
+  padding: 0 10px;
+}
+
+.form-control {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+label {
+  margin-bottom: 6px;
+  color: #264653;
+  font-size: 1.2em;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  padding: 10px;
+  border: 2px solid #757575;
+  border-radius: 6px;
+  font-size: 1em;
+}
+
+.submit-btn {
+  background-color: #20796F;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 1.5em;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.3s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.submit-btn:hover {
+  background-color: #21867a;
+}
+
+.contact-info {
+  margin-top: 25px;
+}
+</style>
+</body>
+</html>
